@@ -75,7 +75,9 @@ class TestUpdateCurrentUserPreferences:
         assert response.json()["accent_color"] is None
 
     @pytest.mark.parametrize("theme", ["light", "dark", "system"])
-    async def test_update_theme(self, client: AsyncClient, auth_headers, test_user, db_session, theme):
+    async def test_update_theme(
+        self, client: AsyncClient, auth_headers, test_user, db_session, theme
+    ):
         """Test that the per-account theme preference can be updated and persists."""
         response = await client.put(
             "/api/auth/me",
